@@ -1,8 +1,3 @@
-import { useState } from "react";
-import heroImg from "./assets/hero.png";
-import reactLogo from "./assets/react.svg";
-import viteLogo from "./assets/vite.svg";
-import "./App.css";
 import { useEmiCalculator } from "./hooks/useEmiCalculator";
 
 function App() {
@@ -20,10 +15,10 @@ function App() {
         min={0}
         value={fields.amount}
         onChange={(event) => updateField("amount", event.target.value)}
-        area-invalid={Boolean(errors.amount)}
+        aria-invalid={Boolean(errors.amount)}
       />
 
-      {errors.amount && <p role="Alert"> {errors.amount}</p>}
+      {errors.amount && <p role="alert">{errors.amount}</p>}
 
       <label htmlFor="annualRate">Annual interest rate (%)</label>
       <input

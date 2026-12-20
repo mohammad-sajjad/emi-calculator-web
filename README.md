@@ -1,16 +1,29 @@
-# React + Vite
+# Loan EMI Calculator
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+A small React web app that estimates the monthly EMI, total interest, and total payment for a fixed-rate loan. Values update as you edit the inputs.
 
-Currently, two official plugins are available:
+## Run locally
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+Requires a recent Node.js LTS release.
 
-## React Compiler
+```sh
+npm install
+npm run dev
+```
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+Open the local URL shown by Vite. Before submitting changes:
 
-## Expanding the ESLint configuration
+```sh
+npm run lint
+npm run build
+```
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+## How it works
+
+Enter a loan amount in rupees, an annual interest rate, and a tenure in whole months. The calculator uses an equal monthly instalment (EMI) formula with a monthly rate of `annualRate / 1200`. A 0% rate uses `amount / months`. Results are rounded only for display.
+
+Inputs are validated before calculation: amount must be greater than zero, annual rate must be between 0% and 100%, and tenure must be 1–600 whole months. Invalid inputs show a field error and hide the estimate.
+
+The calculation and validation live in `src/domain/` without React dependencies. `src/hooks/useEmiCalculator.js` manages input state, and `src/App.jsx` renders the interface.
+
+This is an estimate. It does not include lender fees, taxes, or variable rates.
