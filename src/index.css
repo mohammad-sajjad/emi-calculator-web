@@ -1,0 +1,84 @@
+:root {
+  font-family: Arial, sans-serif;
+  color: #17233b;
+  background: #f4f7fb;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+}
+
+main {
+  width: min(100% - 32px, 560px);
+  margin: 48px auto;
+  padding: 32px;
+  background: white;
+  border: 1px solid #e2e8f0;
+  border-radius: 20px;
+  box-shadow: 0 12px 32px #17233b12;
+}
+
+h1 {
+  margin-top: 0;
+  font-size: 28px;
+}
+
+h1 + p {
+  color: #64748b;
+  margin-bottom: 32px;
+}
+
+label {
+  display: block;
+  margin: 20px 0 8px;
+  font-weight: 600;
+}
+
+input {
+  width: 100%;
+  padding: 12px 14px;
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+  font: inherit;
+}
+
+input:focus {
+  outline: 3px solid #bfdbfe;
+  border-color: #2563eb;
+}
+
+input[aria-invalid='true'] {
+  border-color: #dc2626;
+}
+
+[role='alert'] {
+  margin: 6px 0 0;
+  color: #b91c1c;
+  font-size: 14px;
+}
+
+section {
+  margin-top: 32px;
+  padding: 24px;
+  border-radius: 14px;
+  background: #eff6ff;
+}
+
+section h2 {
+  margin-top: 0;
+}
+
+section p:last-child {
+  margin-bottom: 0;
+}
+
+@media (max-width: 600px) {
+  main {
+    margin: 16px auto;
+    padding: 22px;
+  }
+}
